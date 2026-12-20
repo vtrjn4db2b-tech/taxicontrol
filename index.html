@@ -135,7 +135,7 @@ h2{font-size:17px;margin:0 0 12px}
 <div class="card">
 <h2>TaxiControl</h2>
 <p class="muted small">Control sencillo de jornadas, servicios y gastos.</p>
-<div class="profileLine"><span>Versión</span><b>1.4</b></div>
+<div class="profileLine"><span>Versión</span><b>1.5</b></div>
 <div class="profileLine"><span>Datos</span><b>Guardados en este iPhone</b></div>
 <button class="btn outline" style="width:100%;margin-top:14px" onclick="exportData()">Exportar copia de seguridad</button>
 </div>
@@ -144,7 +144,7 @@ h2{font-size:17px;margin:0 0 12px}
 
 <nav class="bottomNav">
 <button class="navBtn active" data-page="jornada" onclick="go('jornada')">
-<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path><path d="M8 2.8 6.5 4"></path><path d="m16 2.8 1.5 1.2"></path></svg></span>
+<span class="ico"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5"></path><path d="M6.5 9.5V20h11V9.5"></path><path d="M9.5 20v-6h5v6"></path></svg></span>
 Jornada
 </button>
 <button class="navBtn" data-page="informes" onclick="go('informes')">
@@ -152,11 +152,11 @@ Jornada
 Informes
 </button>
 <button class="navBtn" data-page="finanzas" onclick="go('finanzas')">
-<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v9l7.8 4.5"></path><path d="M20.5 12A8.5 8.5 0 1 1 12 3"></path><path d="M12 12 4.6 16.3"></path></svg></span>
+<span class="ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"></rect><circle cx="12" cy="12" r="3.3"></circle><path d="M6.5 9.5h.01M17.5 14.5h.01M12 10.5v3"></path><path d="M10.8 11.5h2.4"></path></svg></span>
 Finanzas
 </button>
 <button class="navBtn" data-page="perfil" onclick="go('perfil')">
-<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3l-.2-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.5-.9l.2-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"></path></svg></span>
+<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 20a8 8 0 0 1 16 0"></path></svg></span>
 Perfil
 </button>
 </nav>
@@ -341,7 +341,7 @@ $('shiftContent').innerHTML=`<div class="hero">
 }
 let last=data.shifts[0];
 if(!last){$('lastShift').innerHTML='';return}
-let total=sumServices(last.services),p=payTotals(last.services);
+let total=sumServices(last.services),p=payTotals(last.services),duration=shiftDuration(last),avg=duration>0?total/(duration/3600000):0;
 $('lastShift').innerHTML=`<div class="sectionHead"><h2>Última jornada finalizada</h2><span class="small muted">${dateFmt(last.startedAt)}</span></div>
 <div class="card">
 <div class="heroAmount" style="color:var(--ink);font-size:29px">${euro(total)}</div>
@@ -349,7 +349,11 @@ $('lastShift').innerHTML=`<div class="sectionHead"><h2>Última jornada finalizad
 <div class="financeMetric"><span class="small muted">Efectivo</span><b class="positive">${euro(p.cash)}</b></div>
 <div class="financeMetric"><span class="small muted">Datáfono</span><b style="color:var(--orange)">${euro(p.card)}</b></div>
 </div>
-<div class="serviceMeta" style="margin-top:12px">${fmtDuration(shiftDuration(last))} · ${last.services.length} servicios</div>
+<div class="financeGrid" style="margin-top:12px">
+<div class="financeMetric"><span class="small muted">Duración</span><b>${fmtDuration(duration)}</b></div>
+<div class="financeMetric"><span class="small muted">Media por hora</span><b class="positive">${euro(avg)}/h</b></div>
+</div>
+<div class="serviceMeta" style="margin-top:10px">${last.services.length} servicios</div>
 <details style="margin-top:14px">
 <summary style="font-weight:750;cursor:pointer">Ver servicios por método de pago</summary>
 <div class="groupTitle"><span class="paydot cash"></span>Efectivo</div>
