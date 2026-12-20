@@ -1,247 +1,303 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101b20">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#f1f3f5">
 <title>TaxiControl</title>
 <style>
-:root{--bg:#101619;--panel:#192429;--panel2:#202f35;--turq:#35c5b2;--white:#f4f7f7;--muted:#91a1a5;--green:#43c58b;--red:#ef7180}
+:root{--bg:#f1f3f5;--card:#fff;--ink:#20242a;--muted:#858d96;--red:#b52f40;--green:#23996a;--line:#e9ebee;--glass:rgba(255,255,255,.76)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
-header{padding:25px 20px 15px;background:linear-gradient(140deg,#123b46,#101619)}
-header small{color:#a9c5c8}header h1{margin:7px 0;font-size:27px}
-main{padding:16px;max-width:650px;margin:auto}
-.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#182328;border-top:1px solid #34464b;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.tabs button{flex:1;background:none;border:0;color:var(--muted);font-size:12px;padding:7px 2px}
-.tabs button.active{color:var(--turq)}.tabs span{display:block;font-size:21px;margin-bottom:3px}
-.card{background:var(--panel);border:1px solid #293a40;border-radius:18px;padding:17px;margin-bottom:14px}
-h2{font-size:19px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px;color:#c5d3d5}
-.big{font-size:35px;font-weight:750;letter-spacing:-1px}.muted{color:var(--muted);font-size:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--panel2);padding:13px;border-radius:13px}
-.stat strong{display:block;font-size:21px;margin-top:5px}
-button{font:inherit;cursor:pointer}
-.btn{border:0;border-radius:12px;padding:13px 15px;background:var(--turq);color:#082522;font-weight:700}
-.btn.secondary{background:#29434a;color:var(--white)}
-.btn.danger{background:#512d35;color:#ffd9df}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:110px}
+header{padding:27px 20px 14px;max-width:650px;margin:auto}
+header small{color:var(--muted);font-size:11px;letter-spacing:1.5px;font-weight:700}
+header h1{font-size:28px;margin:6px 0 0;letter-spacing:-.7px}
+main{max-width:650px;margin:auto;padding:8px 16px}
+.page{display:none;animation:pageIn .32s ease both}
+.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #20242a08;border:1px solid #ffffff}
+.card h2{font-size:17px;margin:0;font-weight:750}
+.muted{color:var(--muted);font-size:13px}
+.big{font-size:37px;font-weight:800;letter-spacing:-1.5px;margin:5px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.stat{background:#f6f7f8;padding:13px;border-radius:14px}
+.stat strong{display:block;font-size:19px;margin-top:5px}
+.btn{border:0;border-radius:13px;background:var(--red);color:white;padding:13px 17px;font-weight:750;font-size:14px}
+.btn.light{background:#f2f3f5;color:var(--ink)}
+.btn.green{background:var(--green)}
 .btn.full{width:100%;margin-top:10px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-input,select{width:100%;background:#101a1e;border:1px solid #3a5056;color:white;border-radius:10px;padding:12px;font-size:16px;margin:5px 0 13px}
-label{font-size:13px;color:#b8c7c9}
-.service{padding:13px 0;border-bottom:1px solid #304047}
-.service:last-child{border:0}.amount{font-weight:700;color:var(--green)}
-.hidden{display:none!important}
-.modal{position:fixed;inset:0;background:#000b;z-index:10;display:flex;align-items:flex-end;justify-content:center}
-.modalbox{background:#192429;width:100%;max-width:600px;padding:22px;border-radius:22px 22px 0 0;max-height:92vh;overflow:auto}
-.empty{text-align:center;color:var(--muted);padding:22px 5px}
-.amount-display{background:#101a1e;border:1px solid #3a5056;border-radius:15px;padding:17px;text-align:center;font-size:38px;font-weight:800;margin:10px 0 15px;color:white;min-height:82px}
-.payments{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 16px}
-.pay{background:#26383e;color:white;border:2px solid #3a5056;border-radius:13px;padding:16px 5px;font-weight:700}
-.pay.selected{border-color:var(--turq);background:#174c59;color:white}
+.btn.small{padding:9px 12px;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.disclosure{width:100%;border:0;background:none;color:var(--ink);padding:0;text-align:left;font:inherit}
+.chevron{color:var(--muted);transition:transform .25s}
+.chevron.open{transform:rotate(180deg)}
+.expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.expand.open{grid-template-rows:1fr}
+.expand>div{overflow:hidden}
+.inner{padding-top:13px}
+.service,.history-item,.expense{padding:13px 0;border-bottom:1px solid var(--line)}
+.service:last-child,.history-item:last-child,.expense:last-child{border:0}
+.amount{font-weight:800;color:var(--green)}
+.tabs{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;max-width:626px;margin:auto;display:flex;padding:7px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid #ffffffc9;border-radius:24px;box-shadow:0 8px 30px #18202b20}
+.tabs button{position:relative;flex:1;border:0;background:transparent;color:#818991;border-radius:17px;padding:9px 2px;font-size:11px;font-weight:650;transition:all .25s}
+.tabs button span{display:block;font-size:20px;margin-bottom:3px}
+.tabs button.active{color:var(--red);background:#b52f4010;transform:scale(1.02)}
+.pill-row{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}
+.pill{white-space:nowrap;border:0;background:#f1f2f4;border-radius:20px;padding:9px 14px;color:#68717a;font-size:12px;font-weight:650}
+.pill.active{background:var(--red);color:white}
+.empty{text-align:center;padding:20px 5px;color:var(--muted);font-size:13px}
+.modal{position:fixed;inset:0;background:#11182755;z-index:10;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.show{opacity:1;pointer-events:auto}
+.modalbox{background:#fff;width:100%;max-width:600px;padding:22px 20px calc(24px + env(safe-area-inset-bottom));border-radius:25px 25px 0 0;max-height:92vh;overflow:auto;transform:translateY(35px);transition:transform .3s}
+.modal.show .modalbox{transform:translateY(0)}
+.amount-display{background:#f5f6f7;border-radius:16px;padding:17px;text-align:center;font-size:38px;font-weight:800;margin:12px 0}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.key{border:0;border-radius:12px;background:#26383e;color:white;font-size:24px;font-weight:650;min-height:57px}
-.key:active,.pay:active{background:#35616a}
-.key.alt{background:#174c59}
+.key{border:0;border-radius:13px;background:#f0f2f4;color:#20242a;font-size:24px;font-weight:650;min-height:55px}
+.key.alt{background:#f8e9eb;color:var(--red)}
+.payments{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:9px 0 15px}
+.pay{border:1.5px solid #e4e6e9;border-radius:13px;background:white;padding:14px;color:#30363d;font-weight:700}
+.pay.selected{border-color:var(--red);background:#fff5f6;color:var(--red)}
+label{font-size:13px;color:#69727b}
+input,select{width:100%;border:1px solid #e1e4e8;border-radius:12px;padding:13px;font-size:16px;margin:7px 0 14px;background:#fff;color:#20242a}
+.hidden{display:none!important}
+.bar{height:9px;border-radius:20px;background:#edf0f2;overflow:hidden;margin-top:10px}
+.bar>div{height:100%;background:var(--red);border-radius:20px}
 </style>
 </head>
 <body>
-<header>
-<small>CONTROL DE TAXI</small>
-<h1>TaxiControl</h1>
-<small id="today"></small>
-</header>
+<header><small>TAXICONTROL</small><h1 id="heading">Mi jornada</h1></header>
 <main>
-<section id="page-jornada">
+<section class="page active" id="jornada">
 <div class="card">
 <div class="row"><h2>Mi jornada</h2><span class="muted" id="status">Sin iniciar</span></div>
-<div class="muted">Facturación de hoy</div>
+<div class="muted" style="margin-top:19px">Facturación de hoy</div>
 <div class="big" id="total">0,00 €</div>
-<div class="stats" style="margin-top:15px">
+<div class="stats">
 <div class="stat"><span class="muted">Servicios</span><strong id="count">0</strong></div>
 <div class="stat"><span class="muted">Duración</span><strong id="duration">00:00</strong></div>
 </div>
 <div class="actions">
 <button class="btn" id="start" onclick="startShift()">Iniciar jornada</button>
-<button class="btn secondary hidden" id="pause" onclick="pauseShift()">Pausar</button>
-<button class="btn secondary hidden" id="resume" onclick="resumeShift()">Reanudar</button>
-<button class="btn danger hidden" id="finish" onclick="finishShift()">Finalizar</button>
+<button class="btn light hidden" id="pause" onclick="pauseShift()">Pausar</button>
+<button class="btn light hidden" id="resume" onclick="resumeShift()">Reanudar</button>
+<button class="btn light hidden" id="finish" onclick="finishShift()">Finalizar</button>
 </div>
 </div>
 <div class="card">
-<div class="row"><h2>Servicios</h2><button class="btn" onclick="openService()">+ Añadir</button></div>
-<div id="services"><div class="empty">Todavía no hay servicios registrados.</div></div>
+<button class="disclosure" onclick="toggle('lastExpand','lastArrow')">
+<div class="row"><h2>Última jornada</h2><span class="chevron" id="lastArrow">⌄</span></div>
+<div class="muted" id="lastSummary" style="margin-top:7px">Sin jornadas anteriores</div>
+</button>
+<div class="expand" id="lastExpand"><div><div class="inner" id="lastDetails"></div></div></div>
 </div>
-<div class="card"><h2>Última jornada</h2><div id="lastShift" class="muted">Todavía no hay jornadas finalizadas.</div></div>
-</section>
-<section id="page-informes" class="hidden">
-<h2>Informes</h2>
-<div class="card"><h3>Resumen de jornadas</h3>
+<div class="card">
+<div class="section-head"><h2>Servicios de hoy</h2><button class="btn small" onclick="openService()">+ Añadir</button></div>
+<button class="disclosure" onclick="toggle('servicesExpand','servicesArrow')">
+<div class="row"><span class="muted" id="serviceSummary">Ver servicios registrados</span><span class="chevron open" id="servicesArrow">⌄</span></div>
+</button>
+<div class="expand open" id="servicesExpand"><div><div class="inner" id="services"><div class="empty">Todavía no hay servicios.</div></div></div></div>
+</div>
+<div class="card">
+<h2>Formas de pago</h2>
 <div class="stats">
-<div class="stat"><span class="muted">Jornadas</span><strong id="shiftCount">0</strong></div>
-<div class="stat"><span class="muted">Servicios</span><strong id="allCount">0</strong></div>
-<div class="stat"><span class="muted">Facturación total</span><strong id="allTotal">0 €</strong></div>
-<div class="stat"><span class="muted">Media por jornada</span><strong id="average">0 €</strong></div>
-</div></div>
-<div class="card"><h3>Historial de jornadas</h3><div id="history" class="muted">Sin jornadas finalizadas.</div></div>
+<div class="stat"><span class="muted">Efectivo</span><strong id="cashTotal">0,00 €</strong></div>
+<div class="stat"><span class="muted">Datáfono</span><strong id="cardTotal">0,00 €</strong></div>
+</div>
+</div>
 </section>
-<section id="page-finanzas" class="hidden">
-<h2>Finanzas</h2>
+
+<section class="page" id="informes">
 <div class="card">
-<h3>Resumen general</h3>
-<div class="muted">Ingresos registrados</div><div class="big" id="income">0,00 €</div>
-<div class="muted" style="margin-top:14px">Gastos registrados</div><div class="big" id="expensesTotal">0,00 €</div>
-<div class="muted" style="margin-top:14px">Balance</div><div class="big" id="balance">0,00 €</div>
+<h2>Resumen de facturación</h2>
+<div class="pill-row" id="reportFilters">
+<button class="pill active" onclick="setPeriod('day',this)">Día</button>
+<button class="pill" onclick="setPeriod('week',this)">Semana</button>
+<button class="pill" onclick="setPeriod('month',this)">Mes</button>
+<button class="pill" onclick="setPeriod('year',this)">Año</button>
 </div>
-<div class="card"><div class="row"><h2>Gastos</h2><button class="btn" onclick="addExpense()">+ Añadir</button></div><div id="expenseList" class="muted">Todavía no hay gastos.</div></div>
+<div class="row"><button class="btn light small" onclick="movePeriod(-1)">‹ Anterior</button><strong id="periodLabel">Hoy</strong><button class="btn light small" onclick="movePeriod(1)">Siguiente ›</button></div>
+<div class="muted" style="margin-top:18px">Facturación del periodo</div>
+<div class="big" id="reportTotal">0,00 €</div>
+<div class="stats">
+<div class="stat"><span class="muted">Jornadas</span><strong id="reportShifts">0</strong></div>
+<div class="stat"><span class="muted">Servicios</span><strong id="reportServices">0</strong></div>
+</div>
+</div>
+<div class="card"><h2>Desglose de pagos</h2><div class="stats"><div class="stat"><span class="muted">Efectivo</span><strong id="reportCash">0 €</strong></div><div class="stat"><span class="muted">Datáfono</span><strong id="reportCard">0 €</strong></div></div></div>
+<div class="card"><h2>Jornadas del periodo</h2><div id="reportHistory" class="muted empty">No hay jornadas en este periodo.</div></div>
 </section>
-<section id="page-perfil" class="hidden">
-<h2>Perfil y ajustes</h2>
-<div class="card"><h3>TaxiControl</h3>
-<p class="muted">Tus datos se guardan en este navegador.</p>
-<button class="btn secondary full" onclick="exportData()">Exportar copia de seguridad</button>
-<p class="muted">Guarda una copia periódicamente para evitar perder tus datos.</p>
+
+<section class="page" id="finanzas">
+<div class="card">
+<h2>Finanzas</h2>
+<div class="pill-row" id="financeFilters">
+<button class="pill active" onclick="setFinancePeriod('week',this)">Semana</button>
+<button class="pill" onclick="setFinancePeriod('month',this)">Mes</button>
+<button class="pill" onclick="setFinancePeriod('quarter',this)">Trimestre</button>
+<button class="pill" onclick="setFinancePeriod('year',this)">Año</button>
 </div>
+<div class="row"><button class="btn light small" onclick="moveFinance(-1)">‹ Anterior</button><strong id="financeLabel">Esta semana</strong><button class="btn light small" onclick="moveFinance(1)">Siguiente ›</button></div>
+<div class="muted" style="margin-top:18px">Beneficio registrado</div>
+<div class="big" id="profit">0,00 €</div>
+<div class="stats">
+<div class="stat"><span class="muted">Facturación</span><strong id="gross">0 €</strong></div>
+<div class="stat"><span class="muted">Gastos</span><strong id="spent">0 €</strong></div>
+</div>
+</div>
+<div class="card">
+<div class="section-head"><h2>Gastos por categoría</h2><button class="btn small" onclick="addExpense()">+ Añadir</button></div>
+<div id="categories" class="muted empty">Todavía no hay gastos.</div>
+</div>
+<div class="card">
+<button class="disclosure" onclick="toggle('expensesExpand','expensesArrow')"><div class="row"><h2>Gastos recientes</h2><span class="chevron open" id="expensesArrow">⌄</span></div></button>
+<div class="expand open" id="expensesExpand"><div><div class="inner" id="expenseList"></div></div></div>
+</div>
+</section>
+
+<section class="page" id="perfil">
+<div class="card"><h2>Perfil y ajustes</h2><p class="muted">TaxiControl guarda tus datos en este dispositivo.</p><button class="btn light full" onclick="exportData()">Exportar copia de seguridad</button></div>
 </section>
 </main>
+
 <nav class="tabs">
-<button class="active" onclick="showPage('jornada',this)"><span>◷</span>Jornada</button>
-<button onclick="showPage('informes',this)"><span>▥</span>Informes</button>
-<button onclick="showPage('finanzas',this)"><span>€</span>Finanzas</button>
-<button onclick="showPage('perfil',this)"><span>⚙</span>Perfil</button>
+<button class="active" onclick="showPage('jornada',this,'Mi jornada')"><span>◷</span>Jornada</button>
+<button onclick="showPage('informes',this,'Informes')"><span>▥</span>Informes</button>
+<button onclick="showPage('finanzas',this,'Finanzas')"><span>€</span>Finanzas</button>
+<button onclick="showPage('perfil',this,'Perfil')"><span>⚙</span>Perfil</button>
 </nav>
-<div id="modal" class="modal hidden">
-<div class="modalbox">
-<div class="row"><h2 id="modalTitle">Nuevo servicio</h2><button class="btn secondary" onclick="closeModal()">Cerrar</button></div>
-<label>Importe de la carrera</label>
-<div class="amount-display" id="amountDisplay">0,00 €</div>
+
+<div class="modal" id="modal"><div class="modalbox">
+<div class="row"><h2 id="modalTitle">Nueva carrera</h2><button class="btn light small" onclick="closeModal()">Cerrar</button></div>
+<label>Importe de la carrera</label><div class="amount-display" id="amountDisplay">0,00 €</div>
 <div class="keypad">
-<button class="key" onclick="keyPress('1')">1</button>
-<button class="key" onclick="keyPress('2')">2</button>
-<button class="key" onclick="keyPress('3')">3</button>
-<button class="key" onclick="keyPress('4')">4</button>
-<button class="key" onclick="keyPress('5')">5</button>
-<button class="key" onclick="keyPress('6')">6</button>
-<button class="key" onclick="keyPress('7')">7</button>
-<button class="key" onclick="keyPress('8')">8</button>
-<button class="key" onclick="keyPress('9')">9</button>
-<button class="key alt" onclick="keyPress('00')">00</button>
-<button class="key" onclick="keyPress('0')">0</button>
-<button class="key alt" onclick="keyPress('del')">⌫</button>
+<button class="key" onclick="keyPress('1')">1</button><button class="key" onclick="keyPress('2')">2</button><button class="key" onclick="keyPress('3')">3</button>
+<button class="key" onclick="keyPress('4')">4</button><button class="key" onclick="keyPress('5')">5</button><button class="key" onclick="keyPress('6')">6</button>
+<button class="key" onclick="keyPress('7')">7</button><button class="key" onclick="keyPress('8')">8</button><button class="key" onclick="keyPress('9')">9</button>
+<button class="key alt" onclick="keyPress('00')">00</button><button class="key" onclick="keyPress('0')">0</button><button class="key alt" onclick="keyPress('del')">⌫</button>
 </div>
 <label style="display:block;margin-top:17px">Forma de pago</label>
-<div class="payments">
-<button id="cash" class="pay selected" onclick="setPayment('Efectivo')">💵 Efectivo</button>
-<button id="card" class="pay" onclick="setPayment('Datáfono')">💳 Datáfono</button>
-</div>
-<label>Descripción (opcional)</label>
-<input id="description" placeholder="Ej. Carrera aeropuerto">
+<div class="payments"><button class="pay selected" id="cashPay" onclick="setPayment('Efectivo')">💵 Efectivo</button><button class="pay" id="cardPay" onclick="setPayment('Datáfono')">💳 Datáfono</button></div>
+<label>Descripción (opcional)</label><input id="description" placeholder="Ej. Carrera aeropuerto">
 <button class="btn full" onclick="saveService()">Guardar servicio</button>
-<button class="btn danger full hidden" id="deleteService" onclick="deleteService()">Eliminar servicio</button>
-</div>
-</div>
+<button class="btn light full hidden" id="deleteService" onclick="deleteService()">Eliminar servicio</button>
+</div></div>
+
 <script>
 const KEY='taxicontrol_data_v1';
 let data=JSON.parse(localStorage.getItem(KEY)||'{"shifts":[],"expenses":[],"current":null}');
-let editing=null,amountCents=0,paymentChoice='Efectivo';
+if(!data.shifts)data.shifts=[];if(!data.expenses)data.expenses=[];
+let editing=null,cents=0,payment='Efectivo',reportPeriod='day',reportOffset=0,financePeriod='week',financeOffset=0;
 const money=n=>Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
-const today=()=>new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-document.getElementById('today').textContent=today();
-function currentServices(){return data.current?data.current.services:[]}
-function total(services){return services.reduce((s,x)=>s+Number(x.amount),0)}
-function elapsed(){
-if(!data.current)return 0;
-let end=data.current.status==='running'?Date.now():data.current.pauseAt;
-return Math.max(0,(end-data.current.startedAt-data.current.pausedMs)/1000);
+const services=()=>data.current?data.current.services:[];
+const sum=a=>a.reduce((n,x)=>n+Number(x.amount||0),0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toggle(id,arrow){document.getElementById(id).classList.toggle('open');document.getElementById(arrow).classList.toggle('open')}
+function showPage(id,btn,title){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');document.getElementById('heading').textContent=title;render();
 }
-function timeText(seconds){let m=Math.floor(seconds/60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
-function render(){
-let c=data.current,ss=currentServices();
-document.getElementById('status').textContent=!c?'Sin iniciar':c.status==='paused'?'En pausa':'En curso';
-document.getElementById('total').textContent=money(total(ss));
-document.getElementById('count').textContent=ss.length;
-document.getElementById('duration').textContent=c?timeText(elapsed()):'00:00';
-['start','pause','resume','finish'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-if(!c)document.getElementById('start').classList.remove('hidden');
-else if(c.status==='running'){document.getElementById('pause').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')}
-else{document.getElementById('resume').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')}
-document.getElementById('services').innerHTML=ss.length?ss.map((s,i)=>`<div class="service"><div class="row"><div><strong>${money(s.amount)}</strong><div class="muted">${esc(s.payment)} · ${esc(s.description||'Servicio')}</div></div><button class="btn secondary" onclick="openService(${i})">Editar</button></div></div>`).join(''):'<div class="empty">Todavía no hay servicios registrados.</div>';
-let shifts=data.shifts,all=shifts.flatMap(x=>x.services),inc=shifts.reduce((n,x)=>n+total(x.services),0);
-document.getElementById('shiftCount').textContent=shifts.length;
-document.getElementById('allCount').textContent=all.length;
-document.getElementById('allTotal').textContent=money(inc);
-document.getElementById('average').textContent=money(shifts.length?inc/shifts.length:0);
-document.getElementById('history').innerHTML=shifts.length?[...shifts].reverse().map(x=>`<div class="service"><strong>${new Date(x.startedAt).toLocaleDateString('es-ES')}</strong><div class="muted">${x.services.length} servicios</div><strong>${money(total(x.services))}</strong></div>`).join(''):'Sin jornadas finalizadas.';
-let last=shifts[shifts.length-1];
-document.getElementById('lastShift').textContent=last?new Date(last.startedAt).toLocaleString('es-ES')+' · '+money(total(last.services)):'Todavía no hay jornadas finalizadas.';
-let expenses=data.expenses.reduce((n,x)=>n+x.amount,0);
-document.getElementById('income').textContent=money(inc);
-document.getElementById('expensesTotal').textContent=money(expenses);
-document.getElementById('balance').textContent=money(inc-expenses);
-document.getElementById('expenseList').innerHTML=data.expenses.length?[...data.expenses].reverse().map(x=>`<div class="service">${esc(x.description)} <strong style="float:right">${money(x.amount)}</strong></div>`).join(''):'Todavía no hay gastos.';
+function duration(){
+let c=data.current;if(!c)return 0;
+let end=c.status==='running'?Date.now():c.pauseAt;
+return Math.max(0,(end-c.startedAt-(c.pausedMs||0))/1000);
 }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function timeText(s){return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s%3600/60)).padStart(2,'0')}
 function startShift(){if(data.current)return;data.current={startedAt:Date.now(),status:'running',pausedMs:0,services:[]};save();render()}
 function pauseShift(){if(!data.current)return;data.current.status='paused';data.current.pauseAt=Date.now();save();render()}
 function resumeShift(){if(!data.current)return;data.current.pausedMs+=(Date.now()-data.current.pauseAt);data.current.status='running';delete data.current.pauseAt;save();render()}
 function finishShift(){
-if(!data.current)return;
-if(!confirm('¿Quieres finalizar esta jornada?'))return;
-let c=data.current;
-if(c.status==='paused')c.pausedMs+=Date.now()-c.pauseAt;
-c.status='finished';c.finishedAt=Date.now();
-data.shifts.push(c);data.current=null;save();render();
-}
-function updateAmount(){document.getElementById('amountDisplay').textContent=(amountCents/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
-function keyPress(k){
-if(k==='del')amountCents=Math.floor(amountCents/10);
-else if(amountCents<9999999)amountCents=amountCents* (k==='00'?100:10)+Number(k==='00'?0:k);
-updateAmount();
-}
-function setPayment(p){
-paymentChoice=p;
-document.getElementById('cash').classList.toggle('selected',p==='Efectivo');
-document.getElementById('card').classList.toggle('selected',p==='Datáfono');
+if(!data.current||!confirm('¿Finalizar esta jornada?'))return;
+let c=data.current;if(c.status==='paused')c.pausedMs+=(Date.now()-c.pauseAt);
+c.finishedAt=Date.now();c.status='finished';data.shifts.push(c);data.current=null;save();render();
 }
 function openService(i=null){
 if(!data.current){alert('Primero inicia una jornada.');return}
-editing=i;let s=i===null?null:data.current.services[i];
-amountCents=s?Math.round(s.amount*100):0;
-updateAmount();
+editing=i;let s=i===null?null:data.current.services[i];cents=s?Math.round(s.amount*100):0;
 document.getElementById('modalTitle').textContent=s?'Editar servicio':'Nueva carrera';
-setPayment(s?s.payment:'Efectivo');
-document.getElementById('description').value=s?s.description||'':'';
+document.getElementById('description').value=s?.description||'';
+setPayment(s?.payment||'Efectivo');updateAmount();
 document.getElementById('deleteService').classList.toggle('hidden',!s);
-document.getElementById('modal').classList.remove('hidden');
+document.getElementById('modal').classList.add('show');
 }
-function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function updateAmount(){document.getElementById('amountDisplay').textContent=(cents/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+function keyPress(k){if(k==='del')cents=Math.floor(cents/10);else if(cents<9999999)cents=cents*(k==='00'?100:10)+Number(k==='00'?0:k);updateAmount()}
+function setPayment(p){payment=p;document.getElementById('cashPay').classList.toggle('selected',p==='Efectivo');document.getElementById('cardPay').classList.toggle('selected',p==='Datáfono')}
 function saveService(){
-let amount=amountCents/100;
-if(!Number.isFinite(amount)||amount<=0){alert('Introduce un importe válido.');return}
-let s={amount,payment:paymentChoice,description:document.getElementById('description').value};
+let amount=cents/100;if(amount<=0){alert('Introduce un importe válido.');return}
+let s={amount,payment,description:document.getElementById('description').value};
 if(editing===null)data.current.services.push(s);else data.current.services[editing]=s;
 save();closeModal();render();
 }
-function deleteService(){if(editing===null)return;if(!confirm('¿Eliminar este servicio?'))return;data.current.services.splice(editing,1);save();closeModal();render()}
+function deleteService(){if(editing===null||!confirm('¿Eliminar este servicio?'))return;data.current.services.splice(editing,1);save();closeModal();render()}
 function addExpense(){
 let desc=prompt('Concepto del gasto:');if(!desc)return;
-let amount=Number(prompt('Importe del gasto en euros:'));
-if(!Number.isFinite(amount)||amount<=0){alert('Importe no válido.');return}
-data.expenses.push({description:desc,amount,date:Date.now()});save();render();
+let amount=Number(prompt('Importe en euros:'));if(!Number.isFinite(amount)||amount<=0){alert('Importe no válido.');return}
+let category=prompt('Categoría: combustible, mantenimiento, limpieza, alimentación, otros','Combustible')||'Otros';
+data.expenses.push({description:desc,amount,category,date:Date.now()});save();render();
 }
-function showPage(name,button){
-document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
-document.getElementById('page-'+name).classList.remove('hidden');
-document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
-button.classList.add('active');render();
+function render(){
+let c=data.current,ss=services(),t=sum(ss);
+document.getElementById('status').textContent=!c?'Sin iniciar':c.status==='paused'?'En pausa':'En curso';
+document.getElementById('total').textContent=money(t);document.getElementById('count').textContent=ss.length;
+document.getElementById('duration').textContent=c?timeText(duration()):'00:00';
+['start','pause','resume','finish'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+if(!c)document.getElementById('start').classList.remove('hidden');
+else if(c.status==='running'){document.getElementById('pause').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')}
+else{document.getElementById('resume').classList.remove('hidden');document.getElementById('finish').classList.remove('hidden')}
+document.getElementById('serviceSummary').textContent=ss.length?ss.length+' servicios registrados':'Ver servicios registrados';
+document.getElementById('services').innerHTML=ss.length?ss.map((s,i)=>`<div class="service"><div class="row"><div><strong>${money(s.amount)}</strong><div class="muted">${esc(s.payment)} · ${esc(s.description||'Servicio')}</div></div><button class="btn light small" onclick="openService(${i})">Editar</button></div></div>`).join(''):'<div class="empty">Todavía no hay servicios.</div>';
+document.getElementById('cashTotal').textContent=money(sum(ss.filter(s=>s.payment==='Efectivo')));
+document.getElementById('cardTotal').textContent=money(sum(ss.filter(s=>s.payment==='Datáfono')));
+let last=data.shifts[data.shifts.length-1];
+document.getElementById('lastSummary').textContent=last?new Date(last.startedAt).toLocaleDateString('es-ES')+' · '+money(sum(last.services)):'Sin jornadas anteriores';
+document.getElementById('lastDetails').innerHTML=last?`${last.services.length} servicios · Efectivo ${money(sum(last.services.filter(s=>s.payment==='Efectivo')))} · Datáfono ${money(sum(last.services.filter(s=>s.payment==='Datáfono')))}`:'Todavía no hay jornadas finalizadas.';
+renderReports();renderFinance();
+}
+function startOfWeek(d){let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+function bounds(period,offset){
+let now=new Date(),start,end,label;
+if(period==='day'){start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()+offset);end=new Date(start);end.setDate(end.getDate()+1);label=start.toLocaleDateString('es-ES')}
+if(period==='week'){start=startOfWeek(now);start.setDate(start.getDate()+offset*7);end=new Date(start);end.setDate(end.getDate()+7);label='Semana del '+start.toLocaleDateString('es-ES')}
+if(period==='month'){start=new Date(now.getFullYear(),now.getMonth()+offset,1);end=new Date(start.getFullYear(),start.getMonth()+1,1);label=start.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}
+if(period==='quarter'){let q=Math.floor(now.getMonth()/3)+offset;start=new Date(now.getFullYear(),q*3,1);end=new Date(start.getFullYear(),start.getMonth()+3,1);label='Trimestre '+(Math.floor(start.getMonth()/3)+1)+' · '+start.getFullYear()}
+if(period==='year'){start=new Date(now.getFullYear()+offset,0,1);end=new Date(start.getFullYear()+1,0,1);label=String(start.getFullYear())}
+return {start,end,label};
+}
+function inRange(date,b){let d=new Date(date);return d>=b.start&&d<b.end}
+function setPeriod(p,btn){reportPeriod=p;reportOffset=0;document.querySelectorAll('#reportFilters .pill').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderReports()}
+function movePeriod(n){reportOffset+=n;renderReports()}
+function renderReports(){
+let b=bounds(reportPeriod,reportOffset),list=data.shifts.filter(s=>inRange(s.startedAt,b)),all=list.flatMap(s=>s.services);
+document.getElementById('periodLabel').textContent=b.label;
+document.getElementById('reportTotal').textContent=money(sum(all));
+document.getElementById('reportShifts').textContent=list.length;
+document.getElementById('reportServices').textContent=all.length;
+document.getElementById('reportCash').textContent=money(sum(all.filter(s=>s.payment==='Efectivo')));
+document.getElementById('reportCard').textContent=money(sum(all.filter(s=>s.payment==='Datáfono')));
+document.getElementById('reportHistory').innerHTML=list.length?[...list].reverse().map(s=>`<div class="history-item"><div class="row"><div><strong>${new Date(s.startedAt).toLocaleDateString('es-ES')}</strong><div class="muted">${s.services.length} servicios</div></div><strong>${money(sum(s.services))}</strong></div></div>`).join(''):'<div class="empty">No hay jornadas en este periodo.</div>';
+}
+function setFinancePeriod(p,btn){financePeriod=p;financeOffset=0;document.querySelectorAll('#financeFilters .pill').forEach(x=>x.classList.remove('active'));btn.classList.add('active');renderFinance()}
+function moveFinance(n){financeOffset+=n;renderFinance()}
+function renderFinance(){
+let b=bounds(financePeriod,financeOffset),shifts=data.shifts.filter(s=>inRange(s.startedAt,b)),gross=sum(shifts.flatMap(s=>s.services)),expenses=data.expenses.filter(e=>inRange(e.date||Date.now(),b)),spent=expenses.reduce((n,e)=>n+e.amount,0);
+document.getElementById('financeLabel').textContent=b.label;document.getElementById('gross').textContent=money(gross);document.getElementById('spent').textContent=money(spent);document.getElementById('profit').textContent=money(gross-spent);
+let cats={};expenses.forEach(e=>cats[e.category||'Otros']=(cats[e.category||'Otros']||0)+e.amount);
+document.getElementById('categories').innerHTML=Object.keys(cats).length?Object.entries(cats).map(([k,v])=>`<div style="padding:8px 0"><div class="row"><span>${esc(k)}</span><strong>${money(v)}</strong></div><div class="bar"><div style="width:${spent?100*v/spent:0}%"></div></div></div>`).join(''):'<div class="empty">Todavía no hay gastos en este periodo.</div>';
+document.getElementById('expenseList').innerHTML=data.expenses.length?[...data.expenses].reverse().map(e=>`<div class="expense"><div class="row"><div><strong>${esc(e.description)}</strong><div class="muted">${esc(e.category||'Otros')} · ${new Date(e.date).toLocaleDateString('es-ES')}</div></div><strong>${money(e.amount)}</strong></div></div>`).join(''):'<div class="empty">Todavía no hay gastos.</div>';
 }
 function exportData(){
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='taxicontrol-copia.json';a.click();URL.revokeObjectURL(a.href);
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
+a.href=URL.createObjectURL(blob);a.download='taxicontrol-copia.json';a.click();URL.revokeObjectURL(a.href);
 }
-render();setInterval(()=>{if(data.current)document.getElementById('duration').textContent=timeText(elapsed())},1000);
+render();setInterval(()=>{if(data.current)document.getElementById('duration').textContent=timeText(duration())},1000);
 </script>
 </body>
 </html>
