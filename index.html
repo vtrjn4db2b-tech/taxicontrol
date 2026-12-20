@@ -2,60 +2,563 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f4f6"><title>TaxiControl</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f4f6">
+<title>TaxiControl</title>
 <style>
-:root{--bg:#f4f4f6;--card:#fff;--ink:#202027;--muted:#85858f;--red:#8f2632;--red2:#aa3b48;--green:#249663;--orange:#e99a35;--line:#ededf0;--shadow:0 7px 25px #20202a0b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:110px}.app{max-width:620px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}.brand span{color:var(--red)}.date{font-size:12px;color:var(--muted)}.page{display:none;animation:enter .25s ease}.page.active{display:block}@keyframes enter{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}h1{font-size:27px;margin:7px 0 17px;letter-spacing:-.7px}h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.card{background:var(--card);border-radius:21px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}.hero{background:linear-gradient(140deg,#862431,#a83b48);color:white;padding:22px;border-radius:24px;margin-bottom:14px;box-shadow:0 12px 26px #8f263225}.hero .muted{color:#f3dfe2}.heroAmount{font-size:37px;font-weight:800;letter-spacing:-1px;margin:7px 0}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:#ffffff19;border-radius:15px;padding:11px}.stat b{display:block;font-size:18px;margin-top:3px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.btn{border-radius:15px;padding:14px 16px;font-weight:750;background:#f1f1f4;color:var(--ink)}.btn.primary{background:var(--red);color:white}.btn.green{background:#e5f5ed;color:#14764a}.btn.orange{background:#fff1df;color:#a35b09}.btn.outline{background:white;border:1px solid var(--line)}.btn.large{font-size:18px;padding:19px;width:100%;border-radius:18px}.btn:disabled{opacity:.45}.subactions{display:flex;gap:9px;margin-top:10px}.subactions .btn{flex:1}.serviceRow,.expenseRow,.historyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.serviceRow:last-child,.expenseRow:last-child,.historyRow:last-child{border-bottom:0}.serviceLeft{min-width:0;flex:1}.serviceTitle{font-weight:750}.serviceMeta{font-size:12px;color:var(--muted);margin-top:4px}.amount{font-weight:800;white-space:nowrap}.paydot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}.cash{background:var(--green)}.cardpay{background:var(--orange)}.pill{font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#f3f3f5;color:#666}.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px}.sectionHead h2{margin:0}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}.field{margin:12px 0}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:1px solid #e6e6ea;border-radius:13px;padding:13px;background:#fafafd;color:var(--ink);outline:none}.payChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.payChoice{padding:13px;border:1.5px solid var(--line);border-radius:14px;background:white;font-weight:750}.payChoice.selected.cashChoice{border-color:var(--green);background:#eff9f3}.payChoice.selected.cardChoice{border-color:var(--orange);background:#fff6e9}.modalWrap{position:fixed;inset:0;background:#17171d66;display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}.modalWrap.show{display:flex}.modal{width:min(100%,580px);background:white;border-radius:25px 25px 18px 18px;padding:21px;max-height:88vh;overflow:auto;animation:up .22s ease}@keyframes up{from{transform:translateY(25px);opacity:.5}to{transform:none;opacity:1}}.modalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.close{background:#f1f1f4;border-radius:50%;width:34px;height:34px;font-size:20px}.periods{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.period{white-space:nowrap;border-radius:20px;background:#eeeef1;padding:9px 13px;font-size:12px;font-weight:750;color:#666}.period.active{background:var(--red);color:white}.barChart{display:flex;align-items:end;gap:8px;height:155px;padding:12px 2px 0;border-bottom:1px solid var(--line)}.barItem{flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;cursor:pointer}.bar{width:min(28px,75%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(#c56c75,var(--red));transition:height .25s}.barLabel{font-size:10px;color:var(--muted);white-space:nowrap}.barValue{font-size:9px;color:#777}.drillBack{border:0;background:none;color:var(--red);font-weight:750;padding:0 0 10px}.financeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.financeMetric{padding:15px;border-radius:17px;background:#f7f7f9}.financeMetric b{display:block;font-size:22px;margin-top:6px}.positive{color:var(--green)}.negative{color:#d33c45}.donutLayout{display:flex;align-items:center;gap:15px}.donut{width:150px;height:150px;flex:0 0 150px;overflow:visible}.donutCenter{font-size:10px;fill:var(--muted);text-anchor:middle}.donutTotal{font-size:14px;font-weight:800;fill:var(--ink);text-anchor:middle}.legend{flex:1;min-width:0}.legendRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:9px 0}.legendName{display:flex;align-items:center;gap:6px;min-width:0}.legendDot{width:9px;height:9px;border-radius:50%;flex:none}.legendRow button{background:none;text-align:left;padding:0;color:inherit;min-width:0}.legendRow.selected{font-weight:800;color:var(--red)}.selectedInfo{background:#f7f7f9;border-radius:12px;padding:10px 12px;font-size:12px;margin-top:12px}.bottomNav{position:fixed;z-index:10;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),560px);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;background:#ffffffd9;border:1px solid #ffffff;border-radius:23px;box-shadow:0 8px 30px #2222;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}.navBtn{background:transparent;color:#85858f;border-radius:16px;padding:9px 3px;font-size:10px;font-weight:750}.navBtn .ico{display:block;font-size:19px;margin-bottom:3px}.navBtn.active{background:#f6e9eb;color:var(--red)}.groupTitle{font-weight:800;font-size:13px;margin:14px 0 3px}.tap{background:none;color:var(--red);font-size:12px;font-weight:750;padding:6px}.danger{color:#c9343f}.profileLine{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-</style></head>
-<body><div class="app"><header class="top"><div class="brand">Taxi<span>Control</span></div><div class="date" id="today"></div></header>
-<section class="page active" id="page-jornada"><h1>Jornada</h1><div id="shiftContent"></div><div id="lastShift"></div></section>
-<section class="page" id="page-informes"><h1>Informes</h1><div class="periods" id="reportPeriods"></div><div class="card" id="reportCard"></div></section>
-<section class="page" id="page-finanzas"><h1>Finanzas</h1><div class="periods" id="financePeriods"></div><div id="financeContent"></div></section>
-<section class="page" id="page-perfil"><h1>Perfil</h1><div class="card"><h2>TaxiControl</h2><p class="muted small">Control sencillo de jornadas, servicios y gastos.</p><div class="profileLine"><span>Versión</span><b>1.3</b></div><div class="profileLine"><span>Datos</span><b>Guardados en este iPhone</b></div><button class="btn outline" style="width:100%;margin-top:14px" onclick="exportData()">Exportar copia de seguridad</button></div></section></div>
-<nav class="bottomNav"><button class="navBtn active" data-page="jornada" onclick="go('jornada')"><span class="ico">◷</span>Jornada</button><button class="navBtn" data-page="informes" onclick="go('informes')"><span class="ico">▥</span>Informes</button><button class="navBtn" data-page="finanzas" onclick="go('finanzas')"><span class="ico">◉</span>Finanzas</button><button class="navBtn" data-page="perfil" onclick="go('perfil')"><span class="ico">⚙</span>Perfil</button></nav>
-<div class="modalWrap" id="modalWrap" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+:root{--bg:#f4f4f6;--card:#fff;--ink:#202027;--muted:#85858f;--red:#8f2632;--red2:#aa3b48;--green:#249663;--orange:#e99a35;--line:#ededf0;--shadow:0 7px 25px #20202a0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:110px}
+button,input,select{font-family:inherit}
+input,select{font-size:16px!important}
+button{border:0;cursor:pointer}
+.app{max-width:620px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 14px}
+.brand{font-weight:850;font-size:23px;letter-spacing:-.7px}
+.brand span{color:var(--red)}
+.date{font-size:12px;color:var(--muted)}
+.page{display:none;animation:enter .25s ease}
+.page.active{display:block}
+@keyframes enter{from{opacity:.25;transform:translateX(10px)}to{opacity:1;transform:none}}
+h1{font-size:27px;margin:7px 0 17px;letter-spacing:-.7px}
+h2{font-size:17px;margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.card{background:var(--card);border-radius:21px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(140deg,#862431,#a83b48);color:white;padding:22px;border-radius:24px;margin-bottom:14px;box-shadow:0 12px 26px #8f263225}
+.hero .muted{color:#f3dfe2}
+.heroAmount{font-size:37px;font-weight:800;letter-spacing:-1px;margin:7px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#ffffff19;border-radius:15px;padding:11px}
+.stat b{display:block;font-size:18px;margin-top:3px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.btn{border-radius:15px;padding:14px 16px;font-weight:750;background:#f1f1f4;color:var(--ink)}
+.btn.primary{background:var(--red);color:white}
+.btn.green{background:#e5f5ed;color:#14764a}
+.btn.orange{background:#fff1df;color:#a35b09}
+.btn.outline{background:white;border:1px solid var(--line)}
+.btn.large{font-size:18px;padding:19px;width:100%;border-radius:18px}
+.btn:disabled{opacity:.45}
+.btn.danger{color:#c9343f;border-color:#f0d9dc}
+.subactions{display:flex;gap:9px;margin-top:10px}
+.subactions .btn{flex:1}
+.serviceRow,.expenseRow,.historyRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.serviceRow:last-child,.expenseRow:last-child,.historyRow:last-child{border-bottom:0}
+.serviceLeft{min-width:0;flex:1}
+.serviceTitle{font-weight:750}
+.serviceMeta{font-size:12px;color:var(--muted);margin-top:4px}
+.amount{font-weight:800;white-space:nowrap}
+.paydot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.cash{background:var(--green)}
+.cardpay{background:var(--orange)}
+.pill{font-size:11px;font-weight:700;border-radius:20px;padding:5px 8px;background:#f3f3f5;color:#666}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 10px}
+.sectionHead h2{margin:0}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}
+.field input,.field select{width:100%;border:1px solid #e6e6ea;border-radius:13px;padding:13px;background:#fafafd;color:var(--ink);outline:none;font-size:16px}
+.payChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.payChoice{padding:13px;border:1.5px solid var(--line);border-radius:14px;background:white;font-weight:750}
+.payChoice.selected.cashChoice{border-color:var(--green);background:#eff9f3}
+.payChoice.selected.cardChoice{border-color:var(--orange);background:#fff6e9}
+.modalWrap{position:fixed;inset:0;background:#17171d66;display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.modalWrap.show{display:flex}
+.modal{width:min(100%,580px);background:white;border-radius:25px 25px 18px 18px;padding:21px;max-height:88vh;overflow:auto}
+.modalTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.close{background:#f1f1f4;border-radius:50%;width:34px;height:34px;font-size:20px}
+.periods{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}
+.period{white-space:nowrap;border-radius:20px;background:#eeeef1;padding:9px 13px;font-size:12px;font-weight:750;color:#666}
+.period.active{background:var(--red);color:white}
+.barChart{display:flex;align-items:end;gap:8px;height:155px;padding:12px 2px 0;border-bottom:1px solid var(--line)}
+.barItem{flex:1;min-width:0;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;cursor:pointer}
+.bar{width:min(28px,75%);min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(#c56c75,var(--red));transition:height .25s}
+.barLabel{font-size:10px;color:var(--muted);white-space:nowrap}
+.barValue{font-size:9px;color:#777}
+.drillBack{border:0;background:none;color:var(--red);font-weight:750;padding:0 0 10px}
+.financeGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.financeMetric{padding:15px;border-radius:17px;background:#f7f7f9}
+.financeMetric b{display:block;font-size:22px;margin-top:6px}
+.positive{color:var(--green)}
+.negative{color:#d33c45}
+.donutLayout{display:flex;align-items:center;gap:15px}
+.donut{width:150px;height:150px;flex:0 0 150px;overflow:visible}
+.donutCenter{font-size:10px;fill:var(--muted);text-anchor:middle}
+.donutTotal{font-size:14px;font-weight:800;fill:var(--ink);text-anchor:middle}
+.legend{flex:1;min-width:0}
+.legendRow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;margin:9px 0}
+.legendName{display:flex;align-items:center;gap:6px;min-width:0}
+.legendDot{width:9px;height:9px;border-radius:50%;flex:none}
+.legendRow button{background:none;text-align:left;padding:0;color:inherit;min-width:0}
+.legendRow.selected{font-weight:800;color:var(--red)}
+.selectedInfo{background:#f7f7f9;border-radius:12px;padding:10px 12px;font-size:12px;margin-top:12px}
+.bottomNav{position:fixed;z-index:10;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),560px);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;background:#ffffffd9;border:1px solid #ffffff;border-radius:23px;box-shadow:0 8px 30px #2222;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.navBtn{background:transparent;color:#85858f;border-radius:16px;padding:8px 3px 7px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .18s,color .18s}
+.navBtn .ico{display:block;width:25px;height:25px;transition:transform .18s}
+.navBtn .ico svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.navBtn.active{background:#f6e9eb;color:var(--red)}
+.navBtn.active .ico{transform:scale(1.08)}
+.groupTitle{font-weight:800;font-size:13px;margin:14px 0 3px}
+.tap{background:none;color:var(--red);font-size:12px;font-weight:750;padding:6px}
+.danger{color:#c9343f}
+.profileLine{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+<div class="brand">Taxi<span>Control</span></div>
+<div class="date" id="today"></div>
+</header>
+
+<section class="page active" id="page-jornada">
+<h1>Jornada</h1>
+<div id="shiftContent"></div>
+<div id="lastShift"></div>
+</section>
+
+<section class="page" id="page-informes">
+<h1>Informes</h1>
+<div class="periods" id="reportPeriods"></div>
+<div class="card" id="reportCard"></div>
+</section>
+
+<section class="page" id="page-finanzas">
+<h1>Finanzas</h1>
+<div class="periods" id="financePeriods"></div>
+<div id="financeContent"></div>
+</section>
+
+<section class="page" id="page-perfil">
+<h1>Perfil</h1>
+<div class="card">
+<h2>TaxiControl</h2>
+<p class="muted small">Control sencillo de jornadas, servicios y gastos.</p>
+<div class="profileLine"><span>Versión</span><b>1.4</b></div>
+<div class="profileLine"><span>Datos</span><b>Guardados en este iPhone</b></div>
+<button class="btn outline" style="width:100%;margin-top:14px" onclick="exportData()">Exportar copia de seguridad</button>
+</div>
+</section>
+</div>
+
+<nav class="bottomNav">
+<button class="navBtn active" data-page="jornada" onclick="go('jornada')">
+<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path><path d="M8 2.8 6.5 4"></path><path d="m16 2.8 1.5 1.2"></path></svg></span>
+Jornada
+</button>
+<button class="navBtn" data-page="informes" onclick="go('informes')">
+<span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h17"></path><rect x="7" y="11" width="3" height="6" rx="1"></rect><rect x="12" y="7" width="3" height="10" rx="1"></rect><rect x="17" y="4" width="3" height="13" rx="1"></rect></svg></span>
+Informes
+</button>
+<button class="navBtn" data-page="finanzas" onclick="go('finanzas')">
+<span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v9l7.8 4.5"></path><path d="M20.5 12A8.5 8.5 0 1 1 12 3"></path><path d="M12 12 4.6 16.3"></path></svg></span>
+Finanzas
+</button>
+<button class="navBtn" data-page="perfil" onclick="go('perfil')">
+<span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="m19.4 15 .1.1 1.1.9-1.5 2.6-1.4-.5a7.8 7.8 0 0 1-1.5.9l-.2 1.5h-3l-.2-1.5a7.8 7.8 0 0 1-1.5-.9l-1.4.5-1.5-2.6 1.1-.9a7 7 0 0 1 0-1.8l-1.1-.9 1.5-2.6 1.4.5a7.8 7.8 0 0 1 1.5-.9l.2-1.5h3l.2 1.5a7.8 7.8 0 0 1 1.5.9l1.4-.5 1.5 2.6-1.1.9a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"></path></svg></span>
+Perfil
+</button>
+</nav>
+
+<div class="modalWrap" id="modalWrap" onclick="if(event.target===this)closeModal()">
+<div class="modal" id="modal"></div>
+</div>
+
 <script>
 const KEY='taxicontrol_data_v1';
-let data;try{data=JSON.parse(localStorage.getItem(KEY))||{shifts:[],expenses:[],current:null}}catch(e){data={shifts:[],expenses:[],current:null}}
-data.shifts=data.shifts||[];data.expenses=data.expenses||[];data.current=data.current||null;
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||{shifts:[],expenses:[],current:null}}
+catch(e){data={shifts:[],expenses:[],current:null}}
+data.shifts=data.shifts||[];
+data.expenses=data.expenses||[];
+data.current=data.current||null;
+
 let reportPeriod='month',financePeriod='month',reportStack=[],selectedCategory=null,editContext=null;
-const $=id=>document.getElementById(id), euro=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0),dateFmt=t=>new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'}),timeFmt=t=>new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),save=()=>localStorage.setItem(KEY,JSON.stringify(data));
-function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));document.querySelectorAll('.navBtn').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
-function openModal(html){$('modal').innerHTML=html;$('modalWrap').classList.add('show')}function closeModal(){$('modalWrap').classList.remove('show');editContext=null}
-function shiftDuration(s,now=false){if(!s)return 0;let end=now?Date.now():(s.finishedAt||Date.now());let paused=s.pausedMs||0;if(s.status==='paused'&&s.pauseStarted)paused+=end-s.pauseStarted;return Math.max(0,end-s.startedAt-paused)}
-function fmtDuration(ms){let m=Math.floor(ms/60000),h=Math.floor(m/60);return h+' h '+String(m%60).padStart(2,'0')+' min'}
-function sumServices(services){return (services||[]).reduce((a,s)=>a+(Number(s.amount)||0),0)}
-function payTotals(services){return (services||[]).reduce((o,s)=>{o[s.payment]=(o[s.payment]||0)+(Number(s.amount)||0);return o},{cash:0,card:0})}
-function startShift(){if(data.current)return;data.current={startedAt:Date.now(),status:'active',pausedMs:0,services:[]};save();render()}
-function pauseShift(){let s=data.current;if(!s)return;if(s.status==='paused'){s.pausedMs=(s.pausedMs||0)+Date.now()-s.pauseStarted;s.pauseStarted=null;s.status='active'}else{s.status='paused';s.pauseStarted=Date.now()}save();render()}
-function finishShift(){let s=data.current;if(!s)return;if(!confirm('¿Quieres finalizar esta jornada?'))return;s.finishedAt=Date.now();s.status='finished';s.pausedMs=s.pausedMs||0;data.shifts.unshift(s);data.current=null;save();render()}
-function serviceModal(shiftIndex=null,serviceIndex=null){let s=shiftIndex===null?data.current:data.shifts[shiftIndex];let old=serviceIndex===null?null:s.services[serviceIndex];editContext={shiftIndex,serviceIndex};let pay=old?.payment||'cash';openModal(`<div class="modalTop"><h2>${old?'Editar servicio':'Añadir servicio'}</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>IMPORTE (€)</label><input id="svcAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="${old?old.amount:''}"></div><div class="field"><label>MÉTODO DE PAGO</label><div class="payChoices"><button id="payCash" class="payChoice ${pay==='cash'?'selected cashChoice':''}" onclick="choosePay('cash')"><span class="paydot cash"></span>Efectivo</button><button id="payCard" class="payChoice ${pay==='card'?'selected cardChoice':''}" onclick="choosePay('card')"><span class="paydot cardpay"></span>Datáfono</button></div></div><div class="field"><label>DESCRIPCIÓN (OPCIONAL)</label><input id="svcDesc" maxlength="70" placeholder="Ej. Carrera aeropuerto" value="${esc(old?.description||'')}"></div><input type="hidden" id="svcPay" value="${pay}"><button class="btn primary large" onclick="saveService()">Guardar servicio</button>${old?'<button class="btn outline" style="width:100%;margin-top:9px" onclick="deleteService()">Eliminar servicio</button>':''}`)}
-function choosePay(p){$('svcPay').value=p;$('payCash').className='payChoice '+(p==='cash'?'selected cashChoice':'');$('payCard').className='payChoice '+(p==='card'?'selected cardChoice':'')}
-function saveService(){let amount=Number($('svcAmount').value),payment=$('svcPay').value,description=$('svcDesc').value.trim();if(!(amount>0)){alert('Introduce un importe válido.');return}let {shiftIndex,serviceIndex}=editContext,s=shiftIndex===null?data.current:data.shifts[shiftIndex];if(!s)return;if(serviceIndex===null)s.services.push({amount,payment,description,timestamp:Date.now()});else s.services[serviceIndex]={...s.services[serviceIndex],amount,payment,description};save();closeModal();render()}
-function deleteService(){let {shiftIndex,serviceIndex}=editContext;if(!confirm('¿Eliminar este servicio?'))return;let s=shiftIndex===null?data.current:data.shifts[shiftIndex];s.services.splice(serviceIndex,1);save();closeModal();render()}
-function serviceRow(s,shiftIndex,serviceIndex,fallback){let ts=s.timestamp||fallback;return `<div class="serviceRow"><div class="serviceLeft"><div class="serviceTitle"><span class="paydot ${s.payment==='card'?'cardpay':'cash'}"></span>${s.payment==='card'?'Datáfono':'Efectivo'} · ${timeFmt(ts)}</div><div class="serviceMeta">${esc(s.description||'Servicio')}</div></div><div class="amount">${euro(s.amount)}</div><button class="tap" onclick="serviceModal(${shiftIndex===null?'null':shiftIndex},${serviceIndex})">Editar</button></div>`}
-function servicesMarkup(s,shiftIndex,fallback){let services=s.services||[];if(!services.length)return '<div class="empty">Todavía no hay servicios registrados.</div>';return services.map((x,i)=>serviceRow(x,shiftIndex,i,fallback)).join('')}
-function renderJornada(){let s=data.current;if(!s){$('shiftContent').innerHTML=`<button class="btn primary large" onclick="startShift()">＋ Iniciar jornada</button>`}else{let total=sumServices(s.services),duration=shiftDuration(s,true),hours=duration/3600000,avg=hours>0?total/hours:0,p=payTotals(s.services);$('shiftContent').innerHTML=`<div class="hero"><div class="muted small">FACTURACIÓN DE LA JORNADA</div><div class="heroAmount">${euro(total)}</div><div class="stats"><div class="stat"><span class="muted small">Servicios</span><b>${s.services.length}</b></div><div class="stat"><span class="muted small">Tiempo</span><b id="liveDuration">${fmtDuration(duration)}</b></div><div class="stat"><span class="muted small">Media por hora</span><b>${euro(avg)}</b></div><div class="stat"><span class="muted small">Efectivo / datáfono</span><b>${euro(p.cash)} / ${euro(p.card)}</b></div></div></div><button class="btn primary large" onclick="serviceModal()">＋ Añadir servicio</button><div class="subactions"><button class="btn ${s.status==='paused'?'green':'outline'}" onclick="pauseShift()">${s.status==='paused'?'▶ Reanudar':'Ⅱ Pausar'}</button><button class="btn outline" onclick="finishShift()">■ Parar</button></div><div class="sectionHead"><h2>Servicios de esta jornada</h2><span class="pill">${s.services.length}</span></div><div class="card">${servicesMarkup(s,null,s.startedAt)}</div>`}
-let last=data.shifts[0];if(!last){$('lastShift').innerHTML='';return}let total=sumServices(last.services),p=payTotals(last.services);$('lastShift').innerHTML=`<div class="sectionHead"><h2>Última jornada finalizada</h2><span class="small muted">${dateFmt(last.startedAt)}</span></div><div class="card"><div class="heroAmount" style="color:var(--ink);font-size:29px">${euro(total)}</div><div class="financeGrid"><div class="financeMetric"><span class="small muted">Efectivo</span><b class="positive">${euro(p.cash)}</b></div><div class="financeMetric"><span class="small muted">Datáfono</span><b style="color:var(--orange)">${euro(p.card)}</b></div></div><div class="serviceMeta" style="margin-top:12px">${fmtDuration(shiftDuration(last))} · ${last.services.length} servicios</div><details style="margin-top:14px"><summary style="font-weight:750;cursor:pointer">Ver servicios por método de pago</summary><div class="groupTitle"><span class="paydot cash"></span>Efectivo</div>${(last.services||[]).map((x,i)=>({x,i})).filter(o=>o.x.payment!=='card').map(o=>serviceRow(o.x,0,o.i,last.startedAt)).join('')||'<div class="empty">Sin servicios en efectivo.</div>'}<div class="groupTitle"><span class="paydot cardpay"></span>Datáfono</div>${(last.services||[]).map((x,i)=>({x,i})).filter(o=>o.x.payment==='card').map(o=>serviceRow(o.x,0,o.i,last.startedAt)).join('')||'<div class="empty">Sin servicios con datáfono.</div>'}</details></div>`}
-function dateStart(type,offset=0){let d=new Date();d.setHours(0,0,0,0);if(type==='day'){d.setDate(d.getDate()+offset);return d.getTime()}if(type==='week'){let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);return d.getTime()}if(type==='month'){d.setDate(1);d.setMonth(d.getMonth()+offset);return d.getTime()}if(type==='quarter'){d.setDate(1);d.setMonth(Math.floor(d.getMonth()/3)*3+offset*3);return d.getTime()}if(type==='year'){d.setMonth(0,1);d.setFullYear(d.getFullYear()+offset);return d.getTime()}return d.getTime()}
-function endOf(start,unit){let d=new Date(start);if(unit==='day')d.setDate(d.getDate()+1);if(unit==='week')d.setDate(d.getDate()+7);if(unit==='month')d.setMonth(d.getMonth()+1);if(unit==='quarter')d.setMonth(d.getMonth()+3);if(unit==='year')d.setFullYear(d.getFullYear()+1);return d.getTime()}
-function reportBounds(){let level=reportStack.length?reportStack[reportStack.length-1]:reportPeriod;let offset=reportStack.length?reportStack[reportStack.length-1].offset:0;let start=dateStart(level,offset);return [start,endOf(start,level)]}
-function shiftsInRange(a,b){return data.shifts.filter(s=>s.startedAt>=a&&s.startedAt<b)}function rangeServices(a,b){let out=[];shiftsInRange(a,b).forEach(s=>(s.services||[]).forEach(v=>{let ts=v.timestamp||s.startedAt;if(ts>=a&&ts<b)out.push({...v,timestamp:ts})}));if(data.current)(data.current.services||[]).forEach(v=>{let ts=v.timestamp||data.current.startedAt;if(ts>=a&&ts<b)out.push({...v,timestamp:ts})});return out}
-function bucketRanges(level,start){let d=new Date(start),out=[];if(level==='year'){for(let i=0;i<12;i++){let x=new Date(d.getFullYear(),i,1).getTime();out.push([x,new Date(d.getFullYear(),i+1,1).getTime(),new Date(x).toLocaleDateString('es-ES',{month:'short'})])}}else if(level==='quarter'){for(let i=0;i<3;i++){let x=new Date(d.getFullYear(),d.getMonth()+i,1).getTime();out.push([x,new Date(d.getFullYear(),d.getMonth()+i+1,1).getTime(),new Date(x).toLocaleDateString('es-ES',{month:'short'})])}}else if(level==='month'){let y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);let cur=new Date(first);while(cur<=last){let x=new Date(cur).getTime();let next=new Date(cur);next.setDate(next.getDate()+7-((next.getDay()+6)%7));if(next<=cur)next.setDate(next.getDate()+7);let e=Math.min(next.getTime(),new Date(y,m+1,1).getTime());out.push([x,e,'Sem '+(out.length+1)]);cur=new Date(e)}}else if(level==='week'){for(let i=0;i<7;i++){let x=start+i*86400000;out.push([x,x+86400000,['L','M','X','J','V','S','D'][i]])}}return out}
+const $=id=>document.getElementById(id);
+const euro=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const dateFmt=t=>new Date(t).toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
+const timeFmt=t=>new Date(t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+
+function go(p){
+document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));
+document.querySelectorAll('.navBtn').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+render();
+}
+function openModal(html){
+$('modal').innerHTML=html;
+$('modalWrap').classList.add('show');
+}
+function closeModal(){
+$('modalWrap').classList.remove('show');
+editContext=null;
+}
+function shiftDuration(s,now=false){
+if(!s)return 0;
+let end=now?Date.now():(s.finishedAt||Date.now());
+let paused=s.pausedMs||0;
+if(s.status==='paused'&&s.pauseStarted)paused+=end-s.pauseStarted;
+return Math.max(0,end-s.startedAt-paused);
+}
+function fmtDuration(ms){
+let m=Math.floor(ms/60000),h=Math.floor(m/60);
+return h+' h '+String(m%60).padStart(2,'0')+' min';
+}
+function sumServices(services){
+return (services||[]).reduce((a,s)=>a+(Number(s.amount)||0),0);
+}
+function payTotals(services){
+return (services||[]).reduce((o,s)=>{
+o[s.payment]=(o[s.payment]||0)+(Number(s.amount)||0);
+return o;
+},{cash:0,card:0});
+}
+function startShift(){
+if(data.current)return;
+data.current={startedAt:Date.now(),status:'active',pausedMs:0,services:[]};
+save();
+render();
+}
+function pauseShift(){
+let s=data.current;
+if(!s)return;
+if(s.status==='paused'){
+s.pausedMs=(s.pausedMs||0)+Date.now()-s.pauseStarted;
+s.pauseStarted=null;
+s.status='active';
+}else{
+s.status='paused';
+s.pauseStarted=Date.now();
+}
+save();
+render();
+}
+function finishShift(){
+let s=data.current;
+if(!s)return;
+if(!confirm('¿Quieres finalizar esta jornada?'))return;
+s.finishedAt=Date.now();
+if(s.status==='paused'&&s.pauseStarted){
+s.pausedMs=(s.pausedMs||0)+s.finishedAt-s.pauseStarted;
+s.pauseStarted=null;
+}
+s.status='finished';
+s.pausedMs=s.pausedMs||0;
+data.shifts.unshift(s);
+data.current=null;
+save();
+render();
+}
+function deleteShift(index){
+let s=data.shifts[index];
+if(!s)return;
+if(!confirm('¿Eliminar esta jornada y todos sus servicios? Esta acción no se puede deshacer.'))return;
+data.shifts.splice(index,1);
+save();
+render();
+}
+function serviceModal(shiftIndex=null,serviceIndex=null){
+let s=shiftIndex===null?data.current:data.shifts[shiftIndex];
+let old=serviceIndex===null?null:s.services[serviceIndex];
+editContext={shiftIndex,serviceIndex};
+let pay=old?.payment||'cash';
+openModal(`<div class="modalTop"><h2>${old?'Editar servicio':'Añadir servicio'}</h2><button class="close" onclick="closeModal()">×</button></div>
+<div class="field"><label>IMPORTE (€)</label><input id="svcAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="${old?old.amount:''}"></div>
+<div class="field"><label>MÉTODO DE PAGO</label><div class="payChoices">
+<button id="payCash" class="payChoice ${pay==='cash'?'selected cashChoice':''}" onclick="choosePay('cash')"><span class="paydot cash"></span>Efectivo</button>
+<button id="payCard" class="payChoice ${pay==='card'?'selected cardChoice':''}" onclick="choosePay('card')"><span class="paydot cardpay"></span>Datáfono</button>
+</div></div>
+<div class="field"><label>DESCRIPCIÓN (OPCIONAL)</label><input id="svcDesc" maxlength="70" placeholder="Ej. Carrera aeropuerto" value="${esc(old?.description||'')}"></div>
+<input type="hidden" id="svcPay" value="${pay}">
+<button class="btn primary large" onclick="saveService()">Guardar servicio</button>
+${old?'<button class="btn outline" style="width:100%;margin-top:9px" onclick="deleteService()">Eliminar servicio</button>':''}`);
+}
+function choosePay(p){
+$('svcPay').value=p;
+$('payCash').className='payChoice '+(p==='cash'?'selected cashChoice':'');
+$('payCard').className='payChoice '+(p==='card'?'selected cardChoice':'');
+}
+function saveService(){
+let amount=Number($('svcAmount').value),payment=$('svcPay').value,description=$('svcDesc').value.trim();
+if(!(amount>0)){alert('Introduce un importe válido.');return}
+let {shiftIndex,serviceIndex}=editContext;
+let s=shiftIndex===null?data.current:data.shifts[shiftIndex];
+if(!s)return;
+if(serviceIndex===null)s.services.push({amount,payment,description,timestamp:Date.now()});
+else s.services[serviceIndex]={...s.services[serviceIndex],amount,payment,description};
+save();
+closeModal();
+render();
+}
+function deleteService(){
+let {shiftIndex,serviceIndex}=editContext;
+if(!confirm('¿Eliminar este servicio?'))return;
+let s=shiftIndex===null?data.current:data.shifts[shiftIndex];
+s.services.splice(serviceIndex,1);
+save();
+closeModal();
+render();
+}
+function serviceRow(s,shiftIndex,serviceIndex,fallback){
+let ts=s.timestamp||fallback;
+return `<div class="serviceRow">
+<div class="serviceLeft">
+<div class="serviceTitle"><span class="paydot ${s.payment==='card'?'cardpay':'cash'}"></span>${s.payment==='card'?'Datáfono':'Efectivo'} · ${timeFmt(ts)}</div>
+<div class="serviceMeta">${esc(s.description||'Servicio')}</div>
+</div>
+<div class="amount">${euro(s.amount)}</div>
+<button class="tap" onclick="serviceModal(${shiftIndex===null?'null':shiftIndex},${serviceIndex})">Editar</button>
+</div>`;
+}
+function servicesMarkup(s,shiftIndex,fallback){
+let services=s.services||[];
+if(!services.length)return '<div class="empty">Todavía no hay servicios registrados.</div>';
+return services.map((x,i)=>serviceRow(x,shiftIndex,i,fallback)).join('');
+}
+function renderJornada(){
+let s=data.current;
+if(!s){
+$('shiftContent').innerHTML=`<button class="btn primary large" onclick="startShift()">＋ Iniciar jornada</button>`;
+}else{
+let total=sumServices(s.services),duration=shiftDuration(s,true),hours=duration/3600000,avg=hours>0?total/hours:0,p=payTotals(s.services);
+$('shiftContent').innerHTML=`<div class="hero">
+<div class="muted small">FACTURACIÓN DE LA JORNADA</div>
+<div class="heroAmount">${euro(total)}</div>
+<div class="stats">
+<div class="stat"><span class="muted small">Servicios</span><b>${s.services.length}</b></div>
+<div class="stat"><span class="muted small">Tiempo</span><b id="liveDuration">${fmtDuration(duration)}</b></div>
+<div class="stat"><span class="muted small">Media por hora</span><b>${euro(avg)}</b></div>
+<div class="stat"><span class="muted small">Efectivo / datáfono</span><b>${euro(p.cash)} / ${euro(p.card)}</b></div>
+</div></div>
+<button class="btn primary large" onclick="serviceModal()">＋ Añadir servicio</button>
+<div class="subactions">
+<button class="btn ${s.status==='paused'?'green':'outline'}" onclick="pauseShift()">${s.status==='paused'?'▶ Reanudar':'Ⅱ Pausar'}</button>
+<button class="btn outline" onclick="finishShift()">■ Parar</button>
+</div>
+<div class="sectionHead"><h2>Servicios de esta jornada</h2><span class="pill">${s.services.length}</span></div>
+<div class="card">${servicesMarkup(s,null,s.startedAt)}</div>`;
+}
+let last=data.shifts[0];
+if(!last){$('lastShift').innerHTML='';return}
+let total=sumServices(last.services),p=payTotals(last.services);
+$('lastShift').innerHTML=`<div class="sectionHead"><h2>Última jornada finalizada</h2><span class="small muted">${dateFmt(last.startedAt)}</span></div>
+<div class="card">
+<div class="heroAmount" style="color:var(--ink);font-size:29px">${euro(total)}</div>
+<div class="financeGrid">
+<div class="financeMetric"><span class="small muted">Efectivo</span><b class="positive">${euro(p.cash)}</b></div>
+<div class="financeMetric"><span class="small muted">Datáfono</span><b style="color:var(--orange)">${euro(p.card)}</b></div>
+</div>
+<div class="serviceMeta" style="margin-top:12px">${fmtDuration(shiftDuration(last))} · ${last.services.length} servicios</div>
+<details style="margin-top:14px">
+<summary style="font-weight:750;cursor:pointer">Ver servicios por método de pago</summary>
+<div class="groupTitle"><span class="paydot cash"></span>Efectivo</div>
+${(last.services||[]).map((x,i)=>({x,i})).filter(o=>o.x.payment!=='card').map(o=>serviceRow(o.x,0,o.i,last.startedAt)).join('')||'<div class="empty">Sin servicios en efectivo.</div>'}
+<div class="groupTitle"><span class="paydot cardpay"></span>Datáfono</div>
+${(last.services||[]).map((x,i)=>({x,i})).filter(o=>o.x.payment==='card').map(o=>serviceRow(o.x,0,o.i,last.startedAt)).join('')||'<div class="empty">Sin servicios con datáfono.</div>'}
+</details>
+<button class="btn outline danger" style="width:100%;margin-top:16px" onclick="deleteShift(0)">Eliminar jornada</button>
+</div>`;
+}
+function dateStart(type,offset=0){
+let d=new Date();d.setHours(0,0,0,0);
+if(type==='day'){d.setDate(d.getDate()+offset);return d.getTime()}
+if(type==='week'){let day=(d.getDay()+6)%7;d.setDate(d.getDate()-day+offset*7);return d.getTime()}
+if(type==='month'){d.setDate(1);d.setMonth(d.getMonth()+offset);return d.getTime()}
+if(type==='quarter'){d.setDate(1);d.setMonth(Math.floor(d.getMonth()/3)*3+offset*3);return d.getTime()}
+if(type==='year'){d.setMonth(0,1);d.setFullYear(d.getFullYear()+offset);return d.getTime()}
+return d.getTime();
+}
+function endOf(start,unit){
+let d=new Date(start);
+if(unit==='day')d.setDate(d.getDate()+1);
+if(unit==='week')d.setDate(d.getDate()+7);
+if(unit==='month')d.setMonth(d.getMonth()+1);
+if(unit==='quarter')d.setMonth(d.getMonth()+3);
+if(unit==='year')d.setFullYear(d.getFullYear()+1);
+return d.getTime();
+}
+function reportBounds(){
+let level=reportStack.length?reportStack[reportStack.length-1]:reportPeriod;
+let offset=reportStack.length?reportStack[reportStack.length-1].offset:0;
+let start=dateStart(level,offset);
+return [start,endOf(start,level)];
+}
+function shiftsInRange(a,b){return data.shifts.filter(s=>s.startedAt>=a&&s.startedAt<b)}
+function rangeServices(a,b){
+let out=[];
+shiftsInRange(a,b).forEach(s=>(s.services||[]).forEach(v=>{
+let ts=v.timestamp||s.startedAt;
+if(ts>=a&&ts<b)out.push({...v,timestamp:ts});
+}));
+if(data.current)(data.current.services||[]).forEach(v=>{
+let ts=v.timestamp||data.current.startedAt;
+if(ts>=a&&ts<b)out.push({...v,timestamp:ts});
+});
+return out;
+}
+function bucketRanges(level,start){
+let d=new Date(start),out=[];
+if(level==='year'){
+for(let i=0;i<12;i++){
+let x=new Date(d.getFullYear(),i,1).getTime();
+out.push([x,new Date(d.getFullYear(),i+1,1).getTime(),new Date(x).toLocaleDateString('es-ES',{month:'short'})]);
+}
+}else if(level==='quarter'){
+for(let i=0;i<3;i++){
+let x=new Date(d.getFullYear(),d.getMonth()+i,1).getTime();
+out.push([x,new Date(d.getFullYear(),d.getMonth()+i+1,1).getTime(),new Date(x).toLocaleDateString('es-ES',{month:'short'})]);
+}
+}else if(level==='month'){
+let y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1),last=new Date(y,m+1,0);
+let cur=new Date(first);
+while(cur<=last){
+let x=new Date(cur).getTime(),next=new Date(cur);
+next.setDate(next.getDate()+7-((next.getDay()+6)%7));
+if(next<=cur)next.setDate(next.getDate()+7);
+let e=Math.min(next.getTime(),new Date(y,m+1,1).getTime());
+out.push([x,e,'Sem '+(out.length+1)]);
+cur=new Date(e);
+}
+}else if(level==='week'){
+for(let i=0;i<7;i++){
+let x=start+i*86400000;
+out.push([x,x+86400000,['L','M','X','J','V','S','D'][i]]);
+}
+}
+return out;
+}
 function setReportPeriod(p){reportPeriod=p;reportStack=[];renderReports()}
-function reportCurrentRange(){if(reportStack.length){let r=reportStack[reportStack.length-1];if(r.start!==undefined)return [r.start,r.end]}return reportBounds()}
-function drillReport(index){let [a,b]=reportCurrentRange(),level=reportStack.length?reportStack[reportStack.length-1].level:reportPeriod;if(level==='day')return;let ranges=bucketRanges(level,a);let r=ranges[index];if(!r)return;let next=level==='year'||level==='quarter'?'month':level==='month'?'week':'day';reportStack.push({level:next,offset:0,start:r[0],end:r[1],label:r[2]});renderReports()}
-function renderReports(){let opts=['day','week','month','quarter','year'],labels={day:'Día',week:'Semana',month:'Mes',quarter:'Trimestre',year:'Año'};$('reportPeriods').innerHTML=opts.map(p=>`<button class="period ${reportPeriod===p?'active':''}" onclick="setReportPeriod('${p}')">${labels[p]}</button>`).join('');let [a,b]=reportCurrentRange(),services=rangeServices(a,b),total=sumServices(services),pay=payTotals(services),shifts=shiftsInRange(a,b),level=reportStack.length?reportStack[reportStack.length-1].level:reportPeriod;let title=reportStack.length?reportStack[reportStack.length-1].label+' · '+labels[level]:labels[reportPeriod];let drill=level!=='day';let chart='';if(drill){let buckets=bucketRanges(level,a),vals=buckets.map(r=>sumServices(rangeServices(r[0],r[1]))),max=Math.max(1,...vals);chart=`<div class="barChart">${buckets.map((r,i)=>`<div class="barItem" onclick="drillReport(${i})"><div class="barValue">${vals[i]?Math.round(vals[i]):''}</div><div class="bar" style="height:${Math.max(3,vals[i]/max*105)}px"></div><div class="barLabel">${r[2]}</div></div>`).join('')}</div><div class="small muted" style="margin-top:8px">Pulsa una columna para ver el siguiente desglose.</div>`}let back=reportStack.length?'<button class="drillBack" onclick="reportStack.pop();renderReports()">‹ Volver al nivel anterior</button>':'';$('reportCard').innerHTML=`${back}<div class="small muted">${title.toUpperCase()}</div><div class="heroAmount" style="color:var(--ink)">${euro(total)}</div><div class="financeGrid"><div class="financeMetric"><span class="small muted">Jornadas</span><b>${shifts.length}</b></div><div class="financeMetric"><span class="small muted">Servicios</span><b>${services.length}</b></div><div class="financeMetric"><span class="small muted"><span class="paydot cash"></span>Efectivo</span><b class="positive">${euro(pay.cash)}</b></div><div class="financeMetric"><span class="small muted"><span class="paydot cardpay"></span>Datáfono</span><b style="color:var(--orange)">${euro(pay.card)}</b></div></div>${chart}<div class="sectionHead"><h2>Jornadas del periodo</h2></div>${shifts.length?shifts.map(s=>`<div class="historyRow"><div><b>${dateFmt(s.startedAt)}</b><div class="serviceMeta">${s.services.length} servicios · ${fmtDuration(shiftDuration(s))}</div></div><b>${euro(sumServices(s.services))}</b></div>`).join(''):'<div class="empty">No hay jornadas en este periodo.</div>'}`}
-function financeBounds(){let start=dateStart(financePeriod,0);return [start,endOf(start,financePeriod)]}
+function reportCurrentRange(){
+if(reportStack.length){
+let r=reportStack[reportStack.length-1];
+if(r.start!==undefined)return [r.start,r.end];
+}
+return reportBounds();
+}
+function drillReport(index){
+let [a,b]=reportCurrentRange(),level=reportStack.length?reportStack[reportStack.length-1].level:reportPeriod;
+if(level==='day')return;
+let ranges=bucketRanges(level,a),r=ranges[index];
+if(!r)return;
+let next=level==='year'||level==='quarter'?'month':level==='month'?'week':'day';
+reportStack.push({level:next,offset:0,start:r[0],end:r[1],label:r[2]});
+renderReports();
+}
+function renderReports(){
+let opts=['day','week','month','quarter','year'],labels={day:'Día',week:'Semana',month:'Mes',quarter:'Trimestre',year:'Año'};
+$('reportPeriods').innerHTML=opts.map(p=>`<button class="period ${reportPeriod===p?'active':''}" onclick="setReportPeriod('${p}')">${labels[p]}</button>`).join('');
+let [a,b]=reportCurrentRange(),services=rangeServices(a,b),total=sumServices(services),pay=payTotals(services),shifts=shiftsInRange(a,b),level=reportStack.length?reportStack[reportStack.length-1].level:reportPeriod;
+let title=reportStack.length?reportStack[reportStack.length-1].label+' · '+labels[level]:labels[reportPeriod];
+let drill=level!=='day',chart='';
+if(drill){
+let buckets=bucketRanges(level,a),vals=buckets.map(r=>sumServices(rangeServices(r[0],r[1]))),max=Math.max(1,...vals);
+chart=`<div class="barChart">${buckets.map((r,i)=>`<div class="barItem" onclick="drillReport(${i})"><div class="barValue">${vals[i]?Math.round(vals[i]):''}</div><div class="bar" style="height:${Math.max(3,vals[i]/max*105)}px"></div><div class="barLabel">${r[2]}</div></div>`).join('')}</div><div class="small muted" style="margin-top:8px">Pulsa una columna para ver el siguiente desglose.</div>`;
+}
+let back=reportStack.length?'<button class="drillBack" onclick="reportStack.pop();renderReports()">‹ Volver al nivel anterior</button>':'';
+$('reportCard').innerHTML=`${back}
+<div class="small muted">${title.toUpperCase()}</div>
+<div class="heroAmount" style="color:var(--ink)">${euro(total)}</div>
+<div class="financeGrid">
+<div class="financeMetric"><span class="small muted">Jornadas</span><b>${shifts.length}</b></div>
+<div class="financeMetric"><span class="small muted">Servicios</span><b>${services.length}</b></div>
+<div class="financeMetric"><span class="small muted"><span class="paydot cash"></span>Efectivo</span><b class="positive">${euro(pay.cash)}</b></div>
+<div class="financeMetric"><span class="small muted"><span class="paydot cardpay"></span>Datáfono</span><b style="color:var(--orange)">${euro(pay.card)}</b></div>
+</div>
+${chart}
+<div class="sectionHead"><h2>Jornadas del periodo</h2></div>
+${shifts.length?shifts.map(s=>`<div class="historyRow"><div><b>${dateFmt(s.startedAt)}</b><div class="serviceMeta">${s.services.length} servicios · ${fmtDuration(shiftDuration(s))}</div></div><b>${euro(sumServices(s.services))}</b></div>`).join(''):'<div class="empty">No hay jornadas en este periodo.</div>'}`;
+}
+function financeBounds(){
+let start=dateStart(financePeriod,0);
+return [start,endOf(start,financePeriod)];
+}
 function setFinancePeriod(p){financePeriod=p;selectedCategory=null;renderFinance()}
-const categories=['Combustible','Mantenimiento','Limpieza','Cuota/seguro','Impuestos','Otros'];const catColors=['#b94b58','#e69a3c','#4c9a78','#6f82c2','#9b78b5','#a5a5ad'];
-function expenseModal(index=null){let e=index===null?null:data.expenses[index];openModal(`<div class="modalTop"><h2>${e?'Editar gasto':'Añadir gasto'}</h2><button class="close" onclick="closeModal()">×</button></div><div class="field"><label>CONCEPTO</label><input id="expDesc" maxlength="70" placeholder="Ej. Gasolina" value="${esc(e?.description||'')}"></div><div class="field"><label>IMPORTE (€)</label><input id="expAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="${e?e.amount:''}"></div><div class="field"><label>CATEGORÍA</label><select id="expCat">${categories.map(c=>`<option ${e?.category===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field"><label>FECHA</label><input id="expDate" type="date" value="${e?new Date(e.date).toISOString().slice(0,10):new Date().toISOString().slice(0,10)}"></div><button class="btn primary large" onclick="saveExpense(${index===null?'null':index})">Guardar gasto</button>${e?'<button class="btn outline danger" style="width:100%;margin-top:9px" onclick="deleteExpense('+index+')">Eliminar gasto</button>':''}`)}
-function saveExpense(i){let description=$('expDesc').value.trim(),amount=Number($('expAmount').value),category=$('expCat').value,date=new Date($('expDate').value+'T12:00:00').getTime();if(!description||!(amount>0)){alert('Completa el concepto y un importe válido.');return}let e={description,amount,category,date};if(i===null)data.expenses.unshift(e);else data.expenses[i]=e;save();closeModal();renderFinance()}
-function deleteExpense(i){if(!confirm('¿Eliminar este gasto?'))return;data.expenses.splice(i,1);save();closeModal();renderFinance()}
-function donutMarkup(items,total){let positive=items.filter(x=>x.value>0),circ=2*Math.PI*48,gap=5,used=0;let svg=`<svg class="donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#eeeeF1" stroke-width="13"/>`;positive.forEach(item=>{let len=Math.max(0,item.value/total*circ-gap);let offset=-used;svg+=`<circle cx="60" cy="60" r="48" fill="none" stroke="${item.color}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${offset}" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .35s"/>`;used+=item.value/total*circ});svg+=`<text x="60" y="55" class="donutCenter">GASTOS</text><text x="60" y="70" class="donutTotal">${euro(total)}</text></svg>`;let legend=positive.map((x,i)=>`<div class="legendRow ${selectedCategory===x.name?'selected':''}"><button onclick="selectCategory('${esc(x.name)}')" class="legendName"><span class="legendDot" style="background:${x.color}"></span><span>${esc(x.name)}</span></button><b>${Math.round(x.value/total*100)}%</b></div>`).join('');return `<div class="donutLayout">${svg}<div class="legend">${legend||'<div class="small muted">Sin gastos registrados</div>'}</div></div>${selectedCategory?`<div class="selectedInfo">${esc(selectedCategory)}: <b>${euro(items.find(x=>x.name===selectedCategory)?.value||0)}</b></div>`:''}`}
+const categories=['Combustible','Mantenimiento','Limpieza','Cuota/seguro','Impuestos','Otros'];
+const catColors=['#b94b58','#e69a3c','#4c9a78','#6f82c2','#9b78b5','#a5a5ad'];
+function expenseModal(index=null){
+let e=index===null?null:data.expenses[index];
+openModal(`<div class="modalTop"><h2>${e?'Editar gasto':'Añadir gasto'}</h2><button class="close" onclick="closeModal()">×</button></div>
+<div class="field"><label>CONCEPTO</label><input id="expDesc" maxlength="70" placeholder="Ej. Gasolina" value="${esc(e?.description||'')}"></div>
+<div class="field"><label>IMPORTE (€)</label><input id="expAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00" value="${e?e.amount:''}"></div>
+<div class="field"><label>CATEGORÍA</label><select id="expCat">${categories.map(c=>`<option ${e?.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+<div class="field"><label>FECHA</label><input id="expDate" type="date" value="${e?new Date(e.date).toISOString().slice(0,10):new Date().toISOString().slice(0,10)}"></div>
+<button class="btn primary large" onclick="saveExpense(${index===null?'null':index})">Guardar gasto</button>
+${e?'<button class="btn outline danger" style="width:100%;margin-top:9px" onclick="deleteExpense('+index+')">Eliminar gasto</button>':''}`);
+}
+function saveExpense(i){
+let description=$('expDesc').value.trim(),amount=Number($('expAmount').value),category=$('expCat').value,date=new Date($('expDate').value+'T12:00:00').getTime();
+if(!description||!(amount>0)){alert('Completa el concepto y un importe válido.');return}
+let e={description,amount,category,date};
+if(i===null)data.expenses.unshift(e);
+else data.expenses[i]=e;
+save();
+closeModal();
+renderFinance();
+}
+function deleteExpense(i){
+if(!confirm('¿Eliminar este gasto?'))return;
+data.expenses.splice(i,1);
+save();
+closeModal();
+renderFinance();
+}
+function donutMarkup(items,total){
+let positive=items.filter(x=>x.value>0),circ=2*Math.PI*48,gap=5,used=0;
+let svg=`<svg class="donut" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="none" stroke="#eeeeF1" stroke-width="13"/>`;
+positive.forEach(item=>{
+let len=Math.max(0,item.value/total*circ-gap),offset=-used;
+svg+=`<circle cx="60" cy="60" r="48" fill="none" stroke="${item.color}" stroke-width="13" stroke-linecap="round" stroke-dasharray="${len} ${circ-len}" stroke-dashoffset="${offset}" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .35s"/>`;
+used+=item.value/total*circ;
+});
+svg+=`<text x="60" y="55" class="donutCenter">GASTOS</text><text x="60" y="70" class="donutTotal">${euro(total)}</text></svg>`;
+let legend=positive.map(x=>`<div class="legendRow ${selectedCategory===x.name?'selected':''}"><button onclick="selectCategory('${esc(x.name)}')" class="legendName"><span class="legendDot" style="background:${x.color}"></span><span>${esc(x.name)}</span></button><b>${Math.round(x.value/total*100)}%</b></div>`).join('');
+return `<div class="donutLayout">${svg}<div class="legend">${legend||'<div class="small muted">Sin gastos registrados</div>'}</div></div>${selectedCategory?`<div class="selectedInfo">${esc(selectedCategory)}: <b>${euro(items.find(x=>x.name===selectedCategory)?.value||0)}</b></div>`:''}`;
+}
 function selectCategory(c){selectedCategory=selectedCategory===c?null:c;renderFinance()}
-function renderFinance(){let opts=['week','month','quarter','year'],labels={week:'Semana',month:'Mes',quarter:'Trimestre',year:'Año'};$('financePeriods').innerHTML=opts.map(p=>`<button class="period ${financePeriod===p?'active':''}" onclick="setFinancePeriod('${p}')">${labels[p]}</button>`).join('');let [a,b]=financeBounds(),shifts=shiftsInRange(a,b),income=shifts.reduce((n,s)=>n+sumServices(s.services),0),expenses=data.expenses.filter(e=>e.date>=a&&e.date<b),expenseTotal=expenses.reduce((n,e)=>n+e.amount,0),profit=income-expenseTotal;let cats=categories.map((name,i)=>({name,value:expenses.filter(e=>e.category===name).reduce((n,e)=>n+e.amount,0),color:catColors[i]}));let recent=expenses.slice().sort((x,y)=>y.date-x.date).slice(0,8);$('financeContent').innerHTML=`<div class="card"><div class="small muted">BALANCE DEL PERIODO</div><div class="heroAmount ${profit<0?'negative':'positive'}" style="font-size:34px">${euro(profit)}</div><div class="financeGrid"><div class="financeMetric"><span class="small muted">Facturación</span><b>${euro(income)}</b></div><div class="financeMetric"><span class="small muted">Gastos</span><b>${euro(expenseTotal)}</b></div></div><div class="small muted" style="margin-top:10px">${labels[financePeriod]} · ${dateFmt(a)} – ${dateFmt(b-86400000)}</div></div><div class="sectionHead"><h2>Desglose de gastos</h2><button class="tap" onclick="expenseModal()">＋ Añadir gasto</button></div><div class="card">${donutMarkup(cats,expenseTotal)}</div><div class="sectionHead"><h2>Gastos recientes</h2></div><div class="card">${recent.length?recent.map(e=>{let i=data.expenses.indexOf(e);return `<div class="expenseRow"><div class="serviceLeft"><div class="serviceTitle">${esc(e.description)}</div><div class="serviceMeta">${esc(e.category)} · ${dateFmt(e.date)}</div></div><b class="amount">${euro(e.amount)}</b><button class="tap" onclick="expenseModal(${i})">Editar</button></div>`}).join(''):'<div class="empty">Todavía no has registrado gastos.</div>'}</div>`}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='taxicontrol-copia.json';a.click();URL.revokeObjectURL(url)}
-function render(){renderJornada();renderReports();renderFinance();$('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})}
-render();setInterval(()=>{if(data.current&&data.current.status==='active'){let el=$('liveDuration');if(el)el.textContent=fmtDuration(shiftDuration(data.current,true));}},1000);
-</script></body></html>
+function renderFinance(){
+let opts=['week','month','quarter','year'],labels={week:'Semana',month:'Mes',quarter:'Trimestre',year:'Año'};
+$('financePeriods').innerHTML=opts.map(p=>`<button class="period ${financePeriod===p?'active':''}" onclick="setFinancePeriod('${p}')">${labels[p]}</button>`).join('');
+let [a,b]=financeBounds(),shifts=shiftsInRange(a,b),income=shifts.reduce((n,s)=>n+sumServices(s.services),0),expenses=data.expenses.filter(e=>e.date>=a&&e.date<b),expenseTotal=expenses.reduce((n,e)=>n+e.amount,0),profit=income-expenseTotal;
+let cats=categories.map((name,i)=>({name,value:expenses.filter(e=>e.category===name).reduce((n,e)=>n+e.amount,0),color:catColors[i]}));
+let recent=expenses.slice().sort((x,y)=>y.date-x.date).slice(0,8);
+$('financeContent').innerHTML=`<div class="card">
+<div class="small muted">BALANCE DEL PERIODO</div>
+<div class="heroAmount ${profit<0?'negative':'positive'}" style="font-size:34px">${euro(profit)}</div>
+<div class="financeGrid">
+<div class="financeMetric"><span class="small muted">Facturación</span><b>${euro(income)}</b></div>
+<div class="financeMetric"><span class="small muted">Gastos</span><b>${euro(expenseTotal)}</b></div>
+</div>
+<div class="small muted" style="margin-top:10px">${labels[financePeriod]} · ${dateFmt(a)} – ${dateFmt(b-86400000)}</div>
+</div>
+<div class="sectionHead"><h2>Desglose de gastos</h2><button class="tap" onclick="expenseModal()">＋ Añadir gasto</button></div>
+<div class="card">${donutMarkup(cats,expenseTotal)}</div>
+<div class="sectionHead"><h2>Gastos recientes</h2></div>
+<div class="card">${recent.length?recent.map(e=>{
+let i=data.expenses.indexOf(e);
+return `<div class="expenseRow"><div class="serviceLeft"><div class="serviceTitle">${esc(e.description)}</div><div class="serviceMeta">${esc(e.category)} · ${dateFmt(e.date)}</div></div><b class="amount">${euro(e.amount)}</b><button class="tap" onclick="expenseModal(${i})">Editar</button></div>`;
+}).join(''):'<div class="empty">Todavía no has registrado gastos.</div>'}</div>`;
+}
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+a.href=url;a.download='taxicontrol-copia.json';a.click();URL.revokeObjectURL(url);
+}
+function render(){
+renderJornada();
+renderReports();
+renderFinance();
+$('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+}
+render();
+setInterval(()=>{
+if(data.current&&data.current.status==='active'){
+let el=$('liveDuration');
+if(el)el.textContent=fmtDuration(shiftDuration(data.current,true));
+}
+},1000);
+</script>
+</body>
+</html>
